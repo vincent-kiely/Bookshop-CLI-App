@@ -1,0 +1,7 @@
+.env
+.idea
+.envrc
+.venv/
+__pycache__/
+*.pyc
+book_inventory.csv
