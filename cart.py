@@ -5,16 +5,16 @@ class Cart:
         self.cart_items = {}
 
     def add_item(self, inventory, book_id, quantity):
-        for b in inventory.list_books():
-            if b.id == book_id:
+        for book in inventory.list_books():
+            if book.id == book_id:
                 if book_id in self.cart_items:
                     self.cart_items[book_id].quantity += quantity
                 else:
                     self.cart_items[book_id] = {
-                        "book": b,
+                        "book": book,
                         "quantity": quantity
                     }
-                print(f"Added {quantity} '{b.title}' to cart")
+                print(f"Added {quantity} '{book.title}' to cart")
                 return
 
         print("Book not found")
@@ -32,9 +32,9 @@ class Cart:
             return
 
         print(f"\nTotal items: {len(self.cart_items)}")
-        for b in self.cart_items.values():
-            book = b["book"]
-            quantity = b["quantity"]
+        for item in self.cart_items.values():
+            book = item["book"]
+            quantity = item["quantity"]
             total = book.price * quantity
             print(f"{book.title} x{quantity} - {total:.2f}")
 

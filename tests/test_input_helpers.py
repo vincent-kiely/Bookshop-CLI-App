@@ -1,5 +1,6 @@
 import pytest
-from books import Book, BookInventory
+from book import Book
+from book_inventory import BookInventory
 import input_helpers
 
 # Fixtures for setup
