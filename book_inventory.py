@@ -2,20 +2,7 @@
 
 import csv
 import random
-
-class Book:
-    def __init__(self, id, title, author, price, genres):
-        self.id = id
-        self.title = title
-        self.author = author
-        self.price = price
-        self.genres = genres #list of genres
-
-    def __repr__(self):
-        return f"{self.id}: {self.title} by {self.author} - ${self.price:.2f} ({self.get_genre_str()})"
-
-    def get_genre_str(self):
-        return ", ".join(self.genres)
+from book import Book
 
 class BookInventory:
     def __init__(self):
@@ -66,9 +53,9 @@ class BookInventory:
         self.books.append(book)
 
     def remove_book(self, book_id):
-        for b in self.books:
-            if b.id == book_id:
-                self.books.remove(b)
+        for book in self.books:
+            if book.id == book_id:
+                self.books.remove(book)
                 break
 
     def list_books(self):
@@ -76,29 +63,29 @@ class BookInventory:
 
     def search_title(self, title):
         found = []
-        for b in self.books:
-            if title.strip().lower() in b.title.strip().lower():
-                found.append(b)
+        for book in self.books:
+            if title.strip().lower() in book.title.strip().lower():
+                found.append(book)
         return found
 
     def search_author(self, name):
         found = []
-        for b in self.books:
-            if name.lower() in b.author.lower():
-                found.append(b)
+        for book in self.books:
+            if name.lower() in book.author.lower():
+                found.append(book)
         return found
 
     def unique_genres(self):
         unique_genres = set()
-        for b in self.books:
-            for genre in b.genres:
+        for book in self.books:
+            for genre in book.genres:
                 unique_genres.add(genre)
         return sorted(unique_genres)
 
     def unique_authors(self):
         unique_author = set()
-        for b in self.books:
-            unique_author.add(b.author)
+        for book in self.books:
+            unique_author.add(book.author)
         return sorted(unique_author)
 
     def generate_unique_id(self, min_id=1000, max_id=9999):
@@ -113,10 +100,10 @@ class BookInventory:
                 return new_id
 
     def _existing_ids(self):
-        return {b.id for b in self.books}
+        return {book.id for book in self.books}
 
     def check_book_in_inventory(self, book):
-        for b in self.books:
-            if book.title == b.title and book.author == b.author:
+        for existing_book in self.books:
+            if book.title == existing_book.title and book.author == existing_book.author:
                 return True
         return False

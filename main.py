@@ -1,24 +1,27 @@
 # TODO: ADD comments to explain the functionality of the application
 
-from books import BookInventory
-from shop_functions import Cart
+from book_inventory import BookInventory
+from cart import Cart
 import input_helpers
+import textwrap
 
 def menu():
     while True:
-        print("\n--- Bookshop Menu ---")
-        print("1. List all books")
-        print("2. Search by title")
-        print("3. Search by author")
-        print("4. Show unique genres")
-        print("5. Show unique authors")
-        print("6. Add book to cart")
-        print("7. View cart")
-        print("8. View cart total")
-        print("9. Add new book to inventory")
-        print("10. Remove book from inventory")
-        print("11. Exit")
+        menu_text = textwrap.dedent("""
+        --- Bookshop Menu ---
+        1. List all books
+        2. Search by title
+        3. Search by author
+        4. Show unique genres
+        5. Show unique authors
+        6. Add book to cart
+        7. View cart
+        8. View cart total
+        9. Add new book to inventory
+        10. Remove book from inventory
+        11. Exit""")
 
+        print(menu_text)
         choice = input("Choose an option: ")
 
         match choice:

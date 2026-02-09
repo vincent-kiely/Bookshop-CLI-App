@@ -1,6 +1,6 @@
 # TODO: ADD comments to explain how the input_helpers file is used to handle input
 
-from books import Book
+from book import Book
 
 def search_author(inventory):
     author = get_non_empty_input("\nEnter Author Name: ")
@@ -8,8 +8,8 @@ def search_author(inventory):
 
     if search_result:
         print(f"\nBook(s) written by '{author.strip()}':")
-        for r in search_result:
-            print(r)
+        for result in search_result:
+            print(result)
     else:
         print(f"No books found written by '{author.strip()}' in Bookshop Inventory.")
 
@@ -19,8 +19,8 @@ def search_title(inventory):
 
     if search_result:
         print(f"\nBook(s) containing '{title.strip()}' available in Bookshop Inventory:")
-        for r in search_result:
-            print(r)
+        for result in search_result:
+            print(result)
     else:
         print(f"Book '{title.strip()}' not available in Bookshop Inventory.")
 

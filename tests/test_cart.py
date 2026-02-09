@@ -1,6 +1,7 @@
 import pytest
-from shop_functions import Cart
-from books import Book, BookInventory
+from cart import Cart
+from book import Book
+from book_inventory import BookInventory
 
 # Fixtures for setup
 @pytest.fixture
